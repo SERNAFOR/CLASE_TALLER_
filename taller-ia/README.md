@@ -1,16 +1,21 @@
-# React + Vite
+# taller-ia
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+La web del taller de IA: React 19 + Vite 8, en JavaScript, sin backend ni variables de entorno.
 
-Currently, two official plugins are available:
+```bash
+npm ci
+npm run dev      # http://localhost:5173/CLASE_TALLER_/
+npm run build    # compila a dist/
+npm run lint
+npm run preview  # sirve lo compilado
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Ruta | Taller | Contenido |
+|---|---|---|
+| `/CLASE_TALLER_/` | general | `src/data/contenido.js` |
+| `/CLASE_TALLER_/personal` | Gerencia de Desarrollo de las Personas | `src/data/contenidoPersonal.js` |
+| `/CLASE_TALLER_/personal2` | la misma jornada como charla | `src/data/contenidoPersonal2.js` |
 
-## React Compiler
+También se elige con `?taller=personal` o `#personal`. `?proyeccion` agranda la vista para proyectar y `?web` la vuelve a tamaño normal.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Se publica en GitHub Pages con cada push a `main` (`.github/workflows/deploy.yml`). Más detalle en [`../CLAUDE.md`](../CLAUDE.md).

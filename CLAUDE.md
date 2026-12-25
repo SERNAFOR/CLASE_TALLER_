@@ -4,14 +4,34 @@ Web en **React (Vite)** para apoyar un taller de IA dirigido a funcionarios de C
 Público: funcionarios públicos **no técnicos**. Todo debe ser intuitivo, visual y en
 español, sin matemática expuesta. La IA se presenta como **apoyo, no reemplazo**.
 
-## Cómo crear / levantar la app
+## Cómo levantar la app
+
+La app ya existe en `taller-ia/` (React 19 + Vite 8, JavaScript, sin router ni backend):
 
 ```bash
-npm create vite@latest taller-ia -- --template react
 cd taller-ia
-npm install
-npm run dev   # http://localhost:5173
+npm ci
+npm run dev      # http://localhost:5173/CLASE_TALLER_/
+npm run build    # sale a taller-ia/dist
+npm run lint
 ```
+
+No hay pruebas automáticas.
+
+## Estructura
+
+- `taller-ia/src/data/` — el contenido. Son **tres talleres** que viajan en el mismo bundle: `contenido.js` (general, `conaf`),
+  `contenidoPersonal.js` (Gerencia de Desarrollo de las Personas, `/personal`) y `contenidoPersonal2.js` (la misma jornada como charla,
+  `/personal2`). `talleres.js` los registra y `ruta.js` elige cuál mostrar según la ruta, el hash o `?taller=`.
+- `taller-ia/src/components/` — un componente por ejercicio interactivo. Los tres contenidos deben exportar los mismos nombres:
+  `talleres.js` avisa en la consola de desarrollo si falta alguno.
+- `?proyeccion` agranda la vista para la sala; `?web` la desactiva en los talleres que son presentación.
+- `*-fuente.html` y los PDF de la raíz: material impreso. `VALIDAR-CONTENIDO-LEGAL.md`: lo que hay que confirmar antes de dictar el taller.
+
+## Publicación
+
+Cada push a `main` compila y publica en GitHub Pages (`.github/workflows/deploy.yml`): **todo lo que entra a `main` queda publicado**.
+`base` de `vite.config.js` es `/CLASE_TALLER_/`, el nombre del repositorio; si este se renombra, cambia también ahí y en el workflow.
 
 ## Líneas del taller (extraídas del material UIA / PPT)
 
@@ -25,27 +45,29 @@ npm run dev   # http://localhost:5173
 
 ## Ejercicio web: EL PERCEPTRÓN (versión "visual de juguete")
 
+Implementado en `taller-ia/src/components/Perceptron.jsx`.
+
 > Objetivo pedagógico: que un funcionario **no técnico** entienda en 2 minutos que una
 > "neurona artificial" es solo una **línea que separa dos grupos**, y que "aprender" es
 > **mover esa línea**. Cero fórmulas a la vista.
 
 **Mecánica:**
 - Un plano 2D con puntos de dos colores (🔵 / 🔴).
-- Sliders para **w1, w2 y umbral (bias)**. Al moverlos, la **frontera de decisión**
+- Dos sliders: **peso `w`** (inclina la recta) y **sesgo `b`** (la desplaza); `w2` está fijo en 1. Al moverlos, la **frontera de decisión**
   (la recta) se mueve EN VIVO.
 - Contador de "aciertos" para que el usuario, jugando, intente separar bien los colores.
-- Botón **"Que aprenda solo"** que ejecuta el algoritmo del perceptrón y mueve la línea
+- Botón **"Aplicar regla de aprendizaje"** que ejecuta el algoritmo del perceptrón y mueve la línea
   hasta separar las clases (muestra que la máquina hace lo mismo que el usuario hacía a mano).
 - Mensaje final: *"Esto es una neurona. Tu cerebro tiene 86 mil millones. La IA, miles de millones de estas."*
 
 **Reglas de implementación:**
-- Render con `<canvas>` o SVG; recalcular la recta `w1·x + w2·y + bias = 0` en cada cambio.
+- Render con `<canvas>`; se recalcula la recta `w·x + y + b = 0` en cada cambio.
 - Sin librerías de ML: el perceptrón se implementa a mano (~20 líneas).
 - Textos en español, tono cercano, orientado a CONAF.
 - IMPORTANTE (regla del usuario): verificar el resultado **renderizando y mirando** la web,
   no solo confirmando que el código compila.
 
-### 10 ideas/ejemplos de ejercicios de perceptrón (interesantes para el taller)
+### 10 ideas/ejemplos de ejercicios de perceptrón (ideas; la app trae solo el de puntos azules y rojos)
 
 1. **¿Aprobar o fiscalizar?** — 2 ejes: superficie (ha) y pendiente (%). El perceptrón
    traza la línea entre predios que se aprueban y los que requieren inspección. (Caso CONAF.)
