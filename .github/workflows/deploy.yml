@@ -1,7 +1,7 @@
 name: Desplegar taller en GitHub Pages
 
 # Compila la app de Vite (carpeta taller-ia) y la publica en GitHub Pages
-# en cada push a main. La web queda en https://sud-austral.github.io/CLASE_TALLER_/
+# en cada push a main. La web queda en https://sernafor.github.io/CLASE_TALLER_/
 
 on:
   push:

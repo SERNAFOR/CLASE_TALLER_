@@ -233,7 +233,7 @@ export const secciones = [
     grupo: 'lab',
     icono: '🗣️',
     titulo: '¿Y ahora cómo se lo explico a…?',
-    subtitulo: 'al trabajador, a la jefatura, al gremio, a la Dirección del Trabajo',
+    subtitulo: 'a la trabajadora, a la jefatura, a la gerencia, a quien fiscaliza',
     consigna: { icono: '🗣️', texto: '¿A quién se lo explicamos primero? Ustedes eligen.' },
     interactivo: 'publicos',
     bloques: [],
@@ -501,7 +501,7 @@ export const secciones = [
         titulo: 'Dónde encontrarnos',
         texto:
           'Somos la Unidad de Información y Análisis. No hay que pedir hora ni mandar un memo: ' +
-          'escríbannos y vemos. Y si en seis meses ninguna de las fricciones de esa lista se ' +
+          'escríbannos y vemos. Y si en seis meses ninguna de las fricciones que nos cuenten se ' +
           'movió, tienen todo el derecho a venir a decírnoslo. Gracias por la mañana.',
       },
     ],
@@ -924,7 +924,7 @@ export const madurezDatos = {
     'Si respondieron "no" en tres o más, no está mal: están donde está casi todo el Estado. Este ' +
     'test es la versión de bolsillo del diagnóstico que CONAF debe rendir en diciembre de 2026 — ' +
     'el mismo mes en que empieza a regir la Ley 21.719. Cada "no" que marcaron es, literalmente, ' +
-    'un punto de la lista que vamos a armar a las once.',
+    'algo que hay que ordenar antes de diciembre.',
 }
 
 // SECCIÓN FINAL — levantamiento de fricciones, para proyectar.

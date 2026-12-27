@@ -564,15 +564,15 @@ export const secciones = [
             icono: '🟢',
             titulo: 'Verde',
             texto:
-              'Resumir, redactar borradores, comparar textos. La IA puede hacerlo y usted lo ' +
+              'Resumir y redactar borradores. La IA puede hacerlo y usted lo ' +
               'revisa, igual que revisaría el trabajo de un practicante nuevo.',
           },
           {
             icono: '🟡',
             titulo: 'Ámbar',
             texto:
-              'Redactar bases a partir de un perfil de cargo. Ayuda, pero el resultado se ' +
-              'contrasta contra la fuente antes de usarlo para nada.',
+              'Comparar dos reglamentos. Redactar bases a partir de un perfil de cargo. Ayuda, ' +
+              'pero el resultado se contrasta contra la fuente antes de usarlo para nada.',
           },
           {
             icono: '🔴',

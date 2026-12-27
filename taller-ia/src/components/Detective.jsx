@@ -48,7 +48,8 @@ export default function Detective({ paso }) {
           const marcada = !!marcadas[i]
           // En sala cada frase se revela en su propia diapositiva, al pulsar.
           const revelado = enSala ? !!revelados[i] : revelarTodo
-          const discrepa = revelado && Boolean(f.falsa) !== marcada
+          // En sala el primer clic no es un voto, es el paso previo a revelar.
+          const discrepa = !enSala && revelado && Boolean(f.falsa) !== marcada
           let clase = 'detective__frase'
           if (revelado) {
             if (f.falsa) clase += ' detective__frase--falsa'
@@ -89,21 +90,25 @@ export default function Detective({ paso }) {
         (!enSala || paso >= detective.frases.length) && (
         <div className="detective__resultado">
           <p className="detective__score">
-            🎯 Cazaste <strong>{cazadas} de {totalFalsas}</strong> mentiras.
+            {enSala ? (
+              <>🎯 De las {detective.frases.length} frases, <strong>{totalFalsas}</strong> eran inventadas.</>
+            ) : (
+              <>🎯 Cazaste <strong>{cazadas} de {totalFalsas}</strong> mentiras.</>
+            )}
           </p>
-          {escapadas > 0 && (
+          {!enSala && escapadas > 0 && (
             <p className="detective__fila detective__fila--mal">
               🚨 Se te pasaron <strong>{escapadas}</strong> — y dejar pasar una mentira a un
               documento oficial es el error caro.
             </p>
           )}
-          {falsosPositivos > 0 && (
+          {!enSala && falsosPositivos > 0 && (
             <p className="detective__fila detective__fila--leve">
               🤨 Marcaste {falsosPositivos} frase{falsosPositivos > 1 ? 's' : ''} verdadera
               {falsosPositivos > 1 ? 's' : ''} como falsa: desconfiar de más también cuesta tiempo.
             </p>
           )}
-          {escapadas === 0 && falsosPositivos === 0 && (
+          {!enSala && escapadas === 0 && falsosPositivos === 0 && (
             <p className="detective__fila detective__fila--ok">
               👏 Impecable: cazaste todas las mentiras sin descartar ninguna verdad.
             </p>

@@ -115,7 +115,9 @@ export default function Perceptron() {
   useEffect(() => {
     if (!entrenando) return
     let cancelado = false
-    let cw = w, cw2 = 1, cb = b
+    // El peso de y queda fijo en 1, como en predecir() y en la recta dibujada: si
+    // la regla lo cambiara, terminaria con puntos que en pantalla siguen mal.
+    let cw = w, cb = b
     const tasa = 0.05
 
     let rafId
@@ -123,10 +125,9 @@ export default function Perceptron() {
       if (cancelado) return
       let corrigio = false
       for (const p of PUNTOS) {
-        const pred = cw * p.x + cw2 * p.y + cb >= 0 ? 1 : -1
+        const pred = predecir(p, cw, cb)
         if (pred !== p.label) {
           cw  += tasa * p.label * p.x
-          cw2 += tasa * p.label * p.y
           cb  += tasa * p.label
           corrigio = true
           break

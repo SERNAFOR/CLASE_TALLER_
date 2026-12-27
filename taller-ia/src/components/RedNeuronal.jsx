@@ -48,16 +48,18 @@ export default function RedNeuronal() {
   useEffect(() => {
     if (!corriendo) return
     let capa = 0
-    setActiva(0)
-    setPaso(0)
     let tid
     const id = setInterval(() => {
       capa += 1
       if (capa >= CAPAS.length) {
         clearInterval(id)
-        setCorriendo(false)
-        setCompletado(true)
-        tid = setTimeout(() => { setActiva(-1); setPaso(-1) }, 1200)
+        // Todo dentro del temporizador: soltar `corriendo` antes lo cancelaria.
+        tid = setTimeout(() => {
+          setActiva(-1)
+          setPaso(-1)
+          setCorriendo(false)
+          setCompletado(true)
+        }, 1200)
       } else {
         setActiva(capa)
         setPaso(capa)
@@ -135,7 +137,7 @@ export default function RedNeuronal() {
       <div className="red__controles">
         <button
           className="btn btn--primary"
-          onClick={() => { setCorriendo(true); setCompletado(false) }}
+          onClick={() => { setActiva(0); setPaso(0); setCorriendo(true); setCompletado(false) }}
           disabled={corriendo}
         >
           {corriendo ? 'Procesando…' : '▶ Ver cómo piensa la red'}

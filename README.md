@@ -23,5 +23,4 @@ npm run dev      # http://localhost:5173/CLASE_TALLER_/
 
 Un push a `main` compila la web y la publica en GitHub Pages (`.github/workflows/deploy.yml`). No hay ambiente de pruebas.
 
-Los comentarios del workflow y de `vite.config.js` citan la dirección de la organización anterior
-(`sud-austral.github.io/CLASE_TALLER_/`). Cuál responde hoy, tras el paso a SERNAFOR, no se comprobó.
+La web queda en <https://sernafor.github.io/CLASE_TALLER_/>.

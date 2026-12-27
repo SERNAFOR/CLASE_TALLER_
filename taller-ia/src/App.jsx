@@ -108,8 +108,13 @@ function App({ seccionInicial, proyeccion }) {
   // para quien lo quiera en su escritorio.
   const [tema, setTema] = useState(() => {
     if (proyeccion) return 'light'
-    const g = typeof localStorage !== 'undefined' && localStorage.getItem('tema')
-    return g === 'dark' || g === 'light' ? g : 'light'
+    try {
+      const g = localStorage.getItem('tema')
+      return g === 'dark' || g === 'light' ? g : 'light'
+    } catch {
+      // Almacenamiento bloqueado: leerlo tambien lanza, y dejaria la pantalla en blanco.
+      return 'light'
+    }
   })
   const seccion = secciones.find((s) => s.id === activa) ?? secciones[0]
 
