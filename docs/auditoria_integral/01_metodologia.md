@@ -2,9 +2,9 @@
 
 Repositorio `CLASE_TALLER_` · versión auditada `c723af2da5` · 2026-12-27 · auditoría hecha con IA (Claude), sin revisión de otra persona.
 
-Se adaptó a código el método de `analisis_leyes`, que comprueba citas entre normas.
+Se adaptó a código un método propio, que comprueba citas entre normas.
 
-| En `analisis_leyes` | En esta auditoría |
+| En el método de origen | En esta auditoría |
 |---|---|
 | Cada cita se registra con su posición exacta | Cada referencia (import, ruta, variable, llamada a la API) se registra con archivo y línea |
 | Lean comprueba que el destino existe en el corpus | Un programa comprueba que el destino existe en el repositorio |
